@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text;
+using Microsoft.IdentityModel.Tokens;
 
 namespace IdeasVault.Api.Auth;
 
@@ -15,4 +17,8 @@ public class JwtOptions
 
   [Range(1, 1440)]
   public int LifetimeMinutes { get; init; }
+
+  public const string SigningAlgorithm = SecurityAlgorithms.HmacSha256;
+
+  public SymmetricSecurityKey CreateSigningKey() => new(Encoding.UTF8.GetBytes(Secret));
 }
