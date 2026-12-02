@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 namespace IdeasVault.Api.Endpoints;
 
-public static class HealthEnpoints
+public static class HealthEndpoints
 {
   public static IEndpointRouteBuilder MapHealth(this IEndpointRouteBuilder enpoints)
   {
