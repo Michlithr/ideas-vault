@@ -19,6 +19,8 @@ public static class PersistenceExtensions
       .AddInterceptors(sp.GetRequiredService<UpdatedAtInterceptor>()));
 
     services.AddScoped<IUnitOfWork, UnitOfWork>();
+    services.AddScoped<IUserRepository, UserRepository>();
+    services.AddScoped<IHouseholdRepository, HouseholdRepository>();
 
     return services;
   }
