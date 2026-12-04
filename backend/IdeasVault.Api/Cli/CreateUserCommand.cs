@@ -1,12 +1,11 @@
 using System.Diagnostics;
+using IdeasVault.Api.Constants;
 
 namespace IdeasVault.Api.Cli;
 
 // Console front end: parses input, prompts for the password, reports the outcome.
 public static class CreateUserCommand
 {
-  private const int MinPasswordLength = 8;
-
   public static async Task<ExitCode> RunAsync(IServiceProvider services, string[] args)
   {
     if (!CreateUserArgs.TryParse(args, out var input, out var argsError))
@@ -26,8 +25,8 @@ public static class CreateUserCommand
 
   private static string? ValidatePassword(string password, string confirmation)
   {
-    if (password.Length < MinPasswordLength)
-      return $"Password must be at least {MinPasswordLength} characters.";
+    if (password.Length is < AuthPolicy.PasswordMinLength or > AuthPolicy.PasswordMaxLength)
+      return $"Password must be {AuthPolicy.PasswordMinLength}-{AuthPolicy.PasswordMaxLength} characters.";
     if (password != confirmation)
       return "Passwords do not match.";
     return null;

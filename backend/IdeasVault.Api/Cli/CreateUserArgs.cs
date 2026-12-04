@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using IdeasVault.Api.Constants;
 
 namespace IdeasVault.Api.Cli;
 
@@ -37,6 +38,18 @@ public sealed record CreateUserArgs(string Username, Guid? HouseholdId)
     if (username.Length == 0)
     {
       error = "Username must not be blank.";
+      return false;
+    }
+
+    if (username.Length is < AuthPolicy.UsernameMinLength or > UserLimits.UsernameMaxLength)
+    {
+      error = $"Username must be {AuthPolicy.UsernameMinLength}-{UserLimits.UsernameMaxLength} characters.";
+      return false;
+    }
+
+    if (!AuthPolicy.UsernameRegex().IsMatch(username))
+    {
+      error = AuthPolicy.UsernamePatternError;
       return false;
     }
 

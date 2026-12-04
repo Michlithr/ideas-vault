@@ -1,3 +1,4 @@
+using IdeasVault.Api.Constants;
 using IdeasVault.Api.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -12,9 +13,10 @@ public class UserConfiguration : BaseEntityConfiguration<User>
 
     builder.HasIndex(user => user.Username).IsUnique();
     builder.Property(user => user.Username).HasColumnType("citext");
+    builder.Property(user => user.Username).HasMaxLength(UserLimits.UsernameMaxLength);
 
-    builder.Property(user => user.PasswordHash).HasMaxLength(255);
-    builder.Property(user => user.DisplayName).HasMaxLength(50);
+    builder.Property(user => user.PasswordHash).HasMaxLength(UserLimits.PasswordHashMaxLength);
+    builder.Property(user => user.DisplayName).HasMaxLength(UserLimits.DisplayNameMaxLength);
 
     builder.ToTable(t =>
       {
