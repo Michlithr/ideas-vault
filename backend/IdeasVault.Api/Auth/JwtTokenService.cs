@@ -10,10 +10,11 @@ public class JwtTokenService(IOptions<JwtOptions> jwtOptions, TimeProvider clock
 {
   private static readonly JsonWebTokenHandler Handler = new();
 
-  public string CreateToken(User user)
+  public IssuedToken CreateToken(User user)
   {
     var jwt = jwtOptions.Value;
-    var now = clock.GetUtcNow().UtcDateTime;
+    var now = clock.GetUtcNow();
+    var expiresAt = now.AddMinutes(jwt.LifetimeMinutes);
 
     var descriptor = new SecurityTokenDescriptor
     {
@@ -23,11 +24,11 @@ public class JwtTokenService(IOptions<JwtOptions> jwtOptions, TimeProvider clock
       ]),
       Issuer = jwt.Issuer,
       Audience = jwt.Audience,
-      IssuedAt = now,
-      Expires = now.AddMinutes(jwt.LifetimeMinutes),
+      IssuedAt = now.UtcDateTime,
+      Expires = expiresAt.UtcDateTime,
       SigningCredentials = new(jwt.CreateSigningKey(), JwtOptions.SigningAlgorithm)
     };
 
-    return Handler.CreateToken(descriptor);
+    return new IssuedToken(Handler.CreateToken(descriptor), expiresAt);
   }
 }

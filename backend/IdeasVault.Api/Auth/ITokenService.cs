@@ -4,5 +4,5 @@ namespace IdeasVault.Api.Auth;
 
 public interface ITokenService
 {
-  string CreateToken(User user);
+  IssuedToken CreateToken(User user);
 }
