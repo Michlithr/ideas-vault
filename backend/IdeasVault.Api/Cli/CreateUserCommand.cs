@@ -11,6 +11,12 @@ public static class CreateUserCommand
     if (!CreateUserArgs.TryParse(args, out var input, out var argsError))
       return Fail(argsError, ExitCode.Usage);
 
+    if (Console.IsInputRedirected)
+      return Fail(
+        "create-user needs an interactive terminal for the password prompt " +
+        "(with docker: `docker compose exec`, without -T).",
+        ExitCode.Usage);
+
     var password = ConsolePrompt.ReadSecret("Password");
     var confirmation = ConsolePrompt.ReadSecret("Repeat password");
     if (ValidatePassword(password, confirmation) is { } passwordError)
