@@ -21,6 +21,8 @@ public static class AuthExtensions
     services.AddSingleton<ITokenService, JwtTokenService>();
     services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 
+    services.AddHttpContextAccessor();
+    services.AddScoped<ICurrentUser, HttpCurrentUser>();
     services.AddScoped<IAuthService, AuthService>();
 
     services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();

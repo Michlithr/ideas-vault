@@ -9,7 +9,8 @@ namespace IdeasVault.Api.Features.Auth;
 public sealed class AuthService(
   AppDbContext db,
   IPasswordHasher<User> hasher,
-  ITokenService tokens) : IAuthService
+  ITokenService tokens,
+  ICurrentUser currentUser) : IAuthService
 {
   // Computed once per process. Checked when the user doesn't exist, so both
   // failure paths cost one hash verification. PasswordHasher ignores the user arg.
@@ -42,9 +43,9 @@ public sealed class AuthService(
   }
 
   public async Task<ChangePasswordResult> ChangePasswordAsync(
-    Guid userId, ChangePasswordRequest request, CancellationToken ct = default)
+    ChangePasswordRequest request, CancellationToken ct = default)
   {
-    var user = await db.Users.FindAsync([userId], ct);
+    var user = await db.Users.FindAsync([currentUser.UserId], ct);
 
     if (user is null) return new ChangePasswordResult.UserNotFound();
 

@@ -4,7 +4,11 @@ namespace IdeasVault.Api.Infrastructure.Auth;
 
 public static class ClaimsPrincipalExtensions
 {
-  public static Guid GetUserId(this ClaimsPrincipal user) =>
-    Guid.Parse(user.FindFirstValue(ClaimNames.Subject)
-      ?? throw new InvalidOperationException("No sub claim on an authenticated user."));
+  public static Guid GetUserId(this ClaimsPrincipal user) => user.GetGuidClaim(ClaimNames.Subject);
+
+  public static Guid GetHouseholdId(this ClaimsPrincipal user) => user.GetGuidClaim(ClaimNames.HouseholdId);
+
+  private static Guid GetGuidClaim(this ClaimsPrincipal user, string type) =>
+    Guid.Parse(user.FindFirstValue(type)
+      ?? throw new InvalidOperationException($"No '{type}' claim on the current user."));
 }

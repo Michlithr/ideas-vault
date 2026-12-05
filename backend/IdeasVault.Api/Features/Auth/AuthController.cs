@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using IdeasVault.Api.Infrastructure.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,7 +30,7 @@ public sealed class AuthController(IAuthService auth) : ControllerBase
   [ProducesResponseType(StatusCodes.Status401Unauthorized)]
   public async Task<IActionResult> ChangePassword(ChangePasswordRequest request, CancellationToken ct)
   {
-    var result = await auth.ChangePasswordAsync(User.GetUserId(), request, ct);
+    var result = await auth.ChangePasswordAsync(request, ct);
 
     return result switch
     {
