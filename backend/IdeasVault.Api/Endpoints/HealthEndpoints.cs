@@ -4,14 +4,14 @@ namespace IdeasVault.Api.Endpoints;
 
 public static class HealthEndpoints
 {
-  public static IEndpointRouteBuilder MapHealth(this IEndpointRouteBuilder enpoints)
+  public static IEndpointRouteBuilder MapHealth(this IEndpointRouteBuilder endpoints)
   {
-    var group = enpoints.MapGroup("/health");
+    var group = endpoints.MapGroup("/health");
 
-    group.MapHealthChecks("/live", LiveOptions);
-    group.MapHealthChecks("/ready", ReadyOptions);
+    group.MapHealthChecks("/live", LiveOptions).AllowAnonymous();
+    group.MapHealthChecks("/ready", ReadyOptions).AllowAnonymous();
 
-    return enpoints;
+    return endpoints;
   }
 
   private static readonly HealthCheckOptions LiveOptions = new() { Predicate = _ => false };
