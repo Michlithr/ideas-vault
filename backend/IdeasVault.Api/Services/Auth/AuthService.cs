@@ -1,16 +1,16 @@
 using IdeasVault.Api.Auth;
+using IdeasVault.Api.Data;
 using IdeasVault.Api.Dtos.Auth;
 using IdeasVault.Api.Entities;
-using IdeasVault.Api.Repositories;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace IdeasVault.Api.Services.Auth;
 
 public sealed class AuthService(
-  IUserRepository users,
+  AppDbContext db,
   IPasswordHasher<User> hasher,
-  ITokenService tokens,
-  IUnitOfWork unitOfWork) : IAuthService
+  ITokenService tokens) : IAuthService
 {
   // Computed once per process. Checked when the user doesn't exist, so both
   // failure paths cost one hash verification. PasswordHasher ignores the user arg.
@@ -19,7 +19,7 @@ public sealed class AuthService(
 
   public async Task<LoginResult> LoginAsync(LoginRequest request, CancellationToken ct = default)
   {
-    var user = await users.GetByUsernameAsync(request.Username, ct);
+    var user = await db.Users.FirstOrDefaultAsync(u => u.Username == request.Username, ct);
 
     if (user is null)
     {
@@ -33,7 +33,7 @@ public sealed class AuthService(
     if (verification == PasswordVerificationResult.SuccessRehashNeeded)
     {
       user.PasswordHash = hasher.HashPassword(user, request.Password);
-      await unitOfWork.SaveChangesAsync(ct);
+      await db.SaveChangesAsync(ct);
     }
 
     var token = tokens.CreateToken(user);
@@ -45,7 +45,7 @@ public sealed class AuthService(
   public async Task<ChangePasswordResult> ChangePasswordAsync(
     Guid userId, ChangePasswordRequest request, CancellationToken ct = default)
   {
-    var user = await users.GetByIdAsync(userId, ct);
+    var user = await db.Users.FindAsync([userId], ct);
 
     if (user is null) return new ChangePasswordResult.UserNotFound();
 
@@ -53,7 +53,7 @@ public sealed class AuthService(
     if (verification == PasswordVerificationResult.Failed) return new ChangePasswordResult.InvalidCurrentPassword();
 
     user.PasswordHash = hasher.HashPassword(user, request.NewPassword);
-    await unitOfWork.SaveChangesAsync(ct);
+    await db.SaveChangesAsync(ct);
 
     return new ChangePasswordResult.Changed();
   }

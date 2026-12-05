@@ -2,7 +2,6 @@ using Npgsql;
 using Microsoft.EntityFrameworkCore;
 using IdeasVault.Api.Data;
 using IdeasVault.Api.Data.Interceptors;
-using IdeasVault.Api.Repositories;
 
 namespace IdeasVault.Api.Extensions;
 
@@ -17,10 +16,6 @@ public static class PersistenceExtensions
     services.AddDbContext<AppDbContext>((sp, options) => options
       .UseNpgsql(connectionString)
       .AddInterceptors(sp.GetRequiredService<UpdatedAtInterceptor>()));
-
-    services.AddScoped<IUnitOfWork, UnitOfWork>();
-    services.AddScoped<IUserRepository, UserRepository>();
-    services.AddScoped<IHouseholdRepository, HouseholdRepository>();
 
     return services;
   }

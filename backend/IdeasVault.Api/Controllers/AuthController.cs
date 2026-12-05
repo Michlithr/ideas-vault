@@ -13,6 +13,7 @@ public sealed class AuthController(IAuthService auth) : ControllerBase
 {
   [AllowAnonymous]
   [HttpPost("login")]
+  [ProducesResponseType(400)]
   [ProducesResponseType(StatusCodes.Status401Unauthorized)]
   public async Task<ActionResult<LoginResponse>> Login(LoginRequest request, CancellationToken ct)
   {

@@ -4,8 +4,6 @@ using IdeasVault.Api.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 builder.Services.AddPersistence(builder.Configuration);
@@ -20,10 +18,9 @@ if (args is ["create-user", ..])
   return;
 }
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-  app.MapOpenApi();
+  app.MapOpenApi().AllowAnonymous();
 }
 
 app.UseHttpsRedirection();
