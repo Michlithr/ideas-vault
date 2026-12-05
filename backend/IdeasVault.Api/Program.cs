@@ -29,8 +29,6 @@ if (app.Environment.IsDevelopment())
   app.MapOpenApi().AllowAnonymous();
 }
 
-app.UseHttpsRedirection();
-
 app.MapHealth();
 app.MapControllers();
 
