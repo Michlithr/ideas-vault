@@ -30,6 +30,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapHealth();
+app.UseRateLimiter();
 app.MapControllers();
 
 app.Run();

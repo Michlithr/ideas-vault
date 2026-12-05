@@ -1,6 +1,8 @@
 using System.Diagnostics;
+using IdeasVault.Api.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace IdeasVault.Api.Features.Auth;
 
@@ -9,9 +11,11 @@ namespace IdeasVault.Api.Features.Auth;
 public sealed class AuthController(IAuthService auth) : ControllerBase
 {
   [AllowAnonymous]
+  [EnableRateLimiting(RateLimitPolicies.Login)]
   [HttpPost("login")]
-  [ProducesResponseType(400)]
+  [ProducesResponseType(StatusCodes.Status400BadRequest)]
   [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+  [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
   public async Task<ActionResult<LoginResponse>> Login(LoginRequest request, CancellationToken ct)
   {
     var result = await auth.LoginAsync(request, ct);
@@ -25,9 +29,11 @@ public sealed class AuthController(IAuthService auth) : ControllerBase
   }
 
   [HttpPost("change-password")]
+  [EnableRateLimiting(RateLimitPolicies.Login)]
   [ProducesResponseType(StatusCodes.Status204NoContent)]
   [ProducesResponseType(StatusCodes.Status400BadRequest)]
   [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+  [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
   public async Task<IActionResult> ChangePassword(ChangePasswordRequest request, CancellationToken ct)
   {
     var result = await auth.ChangePasswordAsync(request, ct);
