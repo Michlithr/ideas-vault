@@ -7,7 +7,7 @@ namespace IdeasVault.Api.Repositories;
 public class UserRepository(AppDbContext db) : IUserRepository
 {
   public Task<User?> GetByUsernameAsync(string username, CancellationToken ct = default)
-    => db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Username == username, ct);
+    => db.Users.FirstOrDefaultAsync(u => u.Username == username, ct);
 
   public Task<User?> GetByIdAsync(Guid id, CancellationToken ct = default)
     => db.Users.FirstOrDefaultAsync(u => u.Id == id, ct);
