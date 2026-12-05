@@ -25,7 +25,7 @@ services:
       Db__Name: ${POSTGRES_DB}
       Db__User: ${POSTGRES_USER}
       Db__Password: ${POSTGRES_PASSWORD}
-      Jwt__Secret: ${JWT_SECRET}
+      Jwt__Secret: ${JWT_SECRET:?set JWT_SECRET in .env}
     build:
       context: ./backend
       dockerfile: Dockerfile
