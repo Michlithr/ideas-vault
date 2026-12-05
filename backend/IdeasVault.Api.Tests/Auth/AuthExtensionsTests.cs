@@ -1,5 +1,5 @@
 using IdeasVault.Api.Entities;
-using IdeasVault.Api.Extensions;
+using IdeasVault.Api.Infrastructure.Auth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

@@ -1,6 +1,7 @@
 using IdeasVault.Api.Cli;
-using IdeasVault.Api.Endpoints;
-using IdeasVault.Api.Extensions;
+using IdeasVault.Api.Features.Health;
+using IdeasVault.Api.Infrastructure.Auth;
+using IdeasVault.Api.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

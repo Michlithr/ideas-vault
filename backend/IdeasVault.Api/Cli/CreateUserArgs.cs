@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using IdeasVault.Api.Constants;
+using IdeasVault.Api.Features.Auth;
 
 namespace IdeasVault.Api.Cli;
 

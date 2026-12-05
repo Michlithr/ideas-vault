@@ -1,4 +1,4 @@
-using IdeasVault.Api.Data;
+using IdeasVault.Api.Infrastructure.Data;
 using IdeasVault.Api.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
