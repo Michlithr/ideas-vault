@@ -18,7 +18,6 @@ public static class AuthExtensions
 
     services.ConfigureOptions<ConfigureJwtBearerOptions>();
 
-    services.AddSingleton(TimeProvider.System);
     services.AddSingleton<ITokenService, JwtTokenService>();
     services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 
