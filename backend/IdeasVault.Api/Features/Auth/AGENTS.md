@@ -20,7 +20,8 @@ security decisions behind it.
 - Change password requires the current password. "New equals current" is rejected by request
   validation (400 on `NewPassword`) before any hash work.
 - A valid token whose user no longer exists returns 401 "Session is no longer valid", not 404.
-- Both endpoints use the `Login` rate-limit policy (`Constants/RateLimitPolicies`): 5 per minute per IP, 429 with `Retry-After`.
+- Both endpoints use the `Login` rate-limit policy (`Constants/RateLimitPolicies`): per IP, limits from config
+  `RateLimiting:Login` (default 5 per 60 s), 429 with `Retry-After`.
 - Password and username limits live only in `AuthPolicy` / `UserLimits`; never duplicate the numbers.
 
 ## Gotchas
