@@ -3,11 +3,16 @@ using IdeasVault.Api.Features.Auth;
 
 namespace IdeasVault.Api.Cli;
 
-// Console front end: parses input, prompts for the password, reports the outcome.
 public static class CreateUserCommand
 {
   public static async Task<ExitCode> RunAsync(IServiceProvider services, string[] args)
   {
+    if (CreateUserArgs.IsHelpRequest(args))
+    {
+      Console.WriteLine(CreateUserArgs.Help);
+      return ExitCode.Success;
+    }
+
     if (!CreateUserArgs.TryParse(args, out var input, out var argsError))
       return Fail(argsError, ExitCode.Usage);
 

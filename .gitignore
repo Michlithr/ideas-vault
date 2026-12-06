@@ -24,6 +24,7 @@ backend/prisma/*.db
 db-model-mvp.drawio
 image.png
 interview-results.md
+tasks/
 
 # temporary ai setup
 .agents

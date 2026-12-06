@@ -14,5 +14,6 @@ dotnet user-secrets set "Db:Port" "$POSTGRES_PORT" >/dev/null
 dotnet user-secrets set "Db:Name" "$POSTGRES_DB" >/dev/null
 dotnet user-secrets set "Db:User" "$POSTGRES_USER" >/dev/null
 dotnet user-secrets set "Db:Password" "$POSTGRES_PASSWORD" >/dev/null
+dotnet user-secrets set "Jwt:Secret" "$JWT_SECRET" >/dev/null
 
 echo "Dev secrets set for $PROJECT"

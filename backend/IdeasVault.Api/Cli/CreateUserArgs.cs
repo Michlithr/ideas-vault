@@ -8,7 +8,26 @@ public sealed record CreateUserArgs(string Username, Guid? HouseholdId)
 {
   public const string Usage = "Usage: create-user <username> [--household <id>]";
 
+  public static readonly string Help = $"""
+    {Usage}
+
+    Creates a user and prompts for the password twice (needs an interactive terminal).
+
+    Arguments:
+      <username>          {AuthPolicy.UsernameMinLength}-{UserLimits.UsernameMaxLength} characters: letters, digits, '_' and '-'
+
+    Options:
+      --household <id>    Add the user to an existing household. Without it, a new
+                          household is created and its id is printed.
+      -h, --help          Show this help.
+
+    Password: {AuthPolicy.PasswordMinLength}-{AuthPolicy.PasswordMaxLength} characters.
+    Exit codes: 0 success (also when the user already exists), 1 error, 2 bad usage.
+    """;
+
   // args[0] is the command name ("create-user"), matched in Program.cs.
+  public static bool IsHelpRequest(string[] args) => args is [_, "-h" or "--help"];
+
   public static bool TryParse(
     string[] args,
     [NotNullWhen(true)] out CreateUserArgs? result,
@@ -22,7 +41,7 @@ public sealed record CreateUserArgs(string Username, Guid? HouseholdId)
         return TryCreate(username, rawHouseholdId, out result, out error);
       default:
         result = null;
-        error = Usage;
+        error = $"{Usage}\nRun 'create-user --help' for details.";
         return false;
     }
   }
