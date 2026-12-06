@@ -36,7 +36,6 @@ implementation for new features. `Features/Health` is legacy minimal-API style: 
   registers the area's plumbing and the services of the feature built on it (as `AuthExtensions`
   registers `IAuthService`). Called from `Program.cs`.
 - Time: inject `TimeProvider` (registered as a singleton); never call `DateTime.UtcNow`.
-  Known violation: `UpdatedAtInterceptor` (to be fixed).
 - Async methods take `CancellationToken ct`.
 - Ids are generated in code (`Guid.CreateVersion7()`, `ValueGeneratedNever`).
 - Constants used by one feature live in that feature (e.g. `AuthPolicy`); shared ones in `Constants/`.

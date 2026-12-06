@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace IdeasVault.Api.Infrastructure.Data.Interceptors;
 
-public sealed class UpdatedAtInterceptor : SaveChangesInterceptor
+public sealed class UpdatedAtInterceptor(TimeProvider clock) : SaveChangesInterceptor
 {
   public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
   {
@@ -21,11 +21,11 @@ public sealed class UpdatedAtInterceptor : SaveChangesInterceptor
     return base.SavingChangesAsync(eventData, result, ct);
   }
 
-  private static void ApplyTimestamps(DbContext? ctx)
+  private void ApplyTimestamps(DbContext? ctx)
   {
     if (ctx is null) return;
 
-    var now = DateTime.UtcNow;
+    var now = clock.GetUtcNow().UtcDateTime;
     var updatedEntities = ctx.ChangeTracker.Entries<BaseEntity>()
       .Where(entity => entity.State is EntityState.Added or EntityState.Modified);
 
